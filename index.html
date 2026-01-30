@@ -1,0 +1,465 @@
+<!--Developed by Jalal Gahramanov-->
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SuDe</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="SuDe.png" type="image/png" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+</head>
+
+<body>
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <span>Su ve Enerjide Akıllı Yönetim</span>
+      <div class="topbar__lang">
+        <a href="#">TR</a><span class="sep">|</span><a href="#">EN</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a class="brand" href="#">
+        <img src="SuDe.png" alt="SuDe" class="brand__img" />
+        <span class="brand__text">SuDe</span>
+      </a>
+      
+
+      <nav class="nav" id="nav">
+        <a href="#cozumler">Çözümler</a>
+        <a href="#hakkimizda">Hakkımızda</a>
+        <a href="#projeler">Projeler</a>
+        <a href="leaderboard.html">Liderlik Tablosu</a>
+      </nav>
+
+      <div class="header__actions">
+        <a class="btn btn--primary" href="#iletisim">İletişim</a>
+        <button class="hamburger" id="hamburger" aria-label="Menü">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div class="mobile" id="mobileMenu">
+      <a href="#cozumler" class="mobile__link">Çözümler</a>
+      <a href="#hakkimizda" class="mobile__link">Hakkımızda</a>
+      <a href="#projeler" class="mobile__link">Projeler</a>
+      <a href="leaderboard.html" class="mobile__link">Liderlik Tablosu</a>
+      <a href="#iletisim" class="btn btn--primary mobile__cta">İletişim</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero__bg"></div>
+    <div class="container hero__inner">
+      <div class="hero__left">
+        <div class="pill">Yeni • Verimlilik Odaklı Platform</div>
+        <h1>Merhaba, <span class="accent">Jalal</span></h1>
+        <p>
+          Akıllı sulama önerileriyle tasarrufunu ölç, performansını takip et.
+        </p>
+
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#cozumler">Çözümleri Gör</a>
+          <a class="btn btn--ghost" href="irrigation.html">Bu gün ne kadar sulamalıyım?</a>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat__num" data-count="4410">4410</div>
+            <div class="stat__label">Su Tasarrufu (TL)</div>
+          </div>
+          <div class="stat">
+            <div class="stat__num" data-count="14">14</div>
+            <div class="stat__label">Takip (Gün)</div>
+          </div>
+          <div class="stat">
+            <div class="stat__num" data-count="2">2</div>
+            <div class="stat__label">Tamamlanmış Görevler</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__right">
+        <div class="card preview">
+          <div class="preview__top">
+            <div>
+              <div class="preview__title">Panel Önizleme</div>
+              <div class="preview__sub">Harita • Ekin • Puan</div>
+            </div>
+            <span class="badge">Canlı</span>
+          </div>
+
+          <!-- slider -->
+          
+
+          <div class="slide">
+            <!-- MAP -->
+            <div class="panel-map" id="map"></div>
+          
+            <!-- ALT PANEL (2 KOLON) -->
+            <div class="panel-bottom">
+              <!-- SOL: EKİLİ BİTKİLER -->
+              <div class="panel-left">
+                <h4>🌱 Ekili Bitkiler</h4>
+                <ul class="crop-list">
+                  <li>🌾 Buğday</li>
+                  <li>🌽 Mısır</li>
+                  <li>🥔 Patates</li>
+                </ul>
+              </div>
+          
+              <!-- SAĞ: PUAN / GÖREV -->
+              <div class="panel-right">
+                <div class="score-center">
+                  <h4>⭐ Toplam Puan</h4>
+                  <div class="score-big">35</div>
+                  <p class="score-sub">Bu hafta +15</p>
+                </div>
+              
+                <a class="btn btn--primary" href="#cozumler">Görev Tamamla</a>
+              </div>
+              
+            </div>
+          
+            <!-- ALT GENİŞ ALAN -->
+            <div class="tile tile--wide panel-location">
+              📍 Konya / Selçuklu – 120 dönüm
+            </div>
+          </div>
+          
+
+              
+
+            <div class="slider__controls">
+              <button class="iconbtn" id="prevBtn" aria-label="Önceki">‹</button>
+              <div class="dots" id="dots"></div>
+              <button class="iconbtn" id="nextBtn" aria-label="Sonraki">›</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solutions -->
+  <section id="cozumler" class="section">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <h2>Görevler</h2>
+          <p>Bu görevleri tamamlayarak daha fazla su tasarruf edebilirsin.</p>
+        </div>
+      </div>
+  
+      <div class="grid3" id="taskGrid">
+        <!-- GÜNLÜK -->
+        <article class="card task" data-id="leak-check" data-points="15" data-type="Günlük">
+          <div class="task__top">
+            <div class="task__status" aria-label="Durum"></div>
+            <span class="task__tag">Günlük • +15 puan</span>
+          </div>
+          <h3>Sızıntı Kontrolü Yap</h3>
+          <p>Vana, hortum ve bağlantılarda kaçak var mı kontrol et.</p>
+          <div class="task__bottom">
+            <button class="btn btn--primary btn-small task__btn">Tamamladım</button>
+            <span class="task__hint">~2 dk</span>
+          </div>
+        </article>
+  
+        <!-- TEK SEFERLİK -->
+        <article class="card task" data-id="pressure" data-points="30" data-type="Tek Seferlik">
+          <div class="task__top">
+            <div class="task__status" aria-label="Durum"></div>
+            <span class="task__tag">Tek Seferlik • +30 puan</span>
+          </div>
+          <h3>Basıncı Ayarla</h3>
+          <p>Regülatör/basınç ayarıyla gereksiz su tüketimini azalt.</p>
+          <div class="task__bottom">
+            <button class="btn btn--primary btn-small task__btn">Tamamladım</button>
+            <span class="task__hint">~10 dk</span>
+          </div>
+        </article>
+  
+        <!-- GÜNLÜK -->
+        <article class="card task" data-id="night" data-points="20" data-type="Günlük">
+          <div class="task__top">
+            <div class="task__status" aria-label="Durum"></div>
+            <span class="task__tag">Günlük • +20 puan</span>
+          </div>
+          <h3>Gece/Erken Sulama</h3>
+          <p>Buharlaşmayı azaltmak için sulamayı serin saatlere al.</p>
+          <div class="task__bottom">
+            <button class="btn btn--primary btn-small task__btn">Tamamladım</button>
+            <span class="task__hint">~1 dk</span>
+          </div>
+        </article>
+        <!-- 4 -->
+        <article class="card task" data-id="filter-clean" data-points="10" data-type="Günlük">
+          <div class="task__top">
+            <div class="task__status"></div>
+            <span class="task__tag">Günlük • +10 puan</span>
+          </div>
+          <h3>Filtreleri Temizle</h3>
+          <p>Tıkanan filtre basıncı artırır ve suyu boşa harcatır. Filtreyi kontrol edip temizle.</p>
+          <div class="task__bottom">
+            <button class="btn btn--primary btn-small task__btn">Tamamladım</button>
+            <span class="task__hint">~5 dk</span>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article class="card task" data-id="dripper-check" data-points="15" data-type="Günlük">
+          <div class="task__top">
+            <div class="task__status"></div>
+            <span class="task__tag">Günlük • +15 puan</span>
+          </div>
+          <h3>Damlatıcı Tıkanıklığını Kontrol Et</h3>
+          <p>Hat sonlarından akışı kontrol et. Tıkanan damlatıcılar dengesiz sulamaya neden olur.</p>
+          <div class="task__bottom">
+            <button class="btn btn--primary btn-small task__btn">Tamamladım</button>
+            <span class="task__hint">~6 dk</span>
+          </div>
+        </article>
+
+        <!-- 6 -->
+        <article class="card task" data-id="reduce-time" data-points="20" data-type="Günlük">
+          <div class="task__top">
+            <div class="task__status"></div>
+            <span class="task__tag">Günlük • +20 puan</span>
+          </div>
+          <h3>Sulama Süresini %10 Azalt</h3>
+          <p>Bir sulamada süreyi %10 düşür, bitki ve toprak durumunu gözlemle.</p>
+          <div class="task__bottom">
+            <button class="btn btn--primary btn-small task__btn">Tamamladım</button>
+            <span class="task__hint">~3 dk</span>
+          </div>
+        </article>
+
+        <!-- 7 -->
+        <article class="card task" data-id="hand-test" data-points="10" data-type="Günlük">
+          <div class="task__top">
+            <div class="task__status"></div>
+            <span class="task__tag">Günlük • +10 puan</span>
+          </div>
+          <h3>Toprak Nemini Elle Kontrol Et</h3>
+          <p>10–15 cm derinden toprak al, avuç içinde sık. Dağılmıyorsa sulamayı ertele.</p>
+          <div class="task__bottom">
+            <button class="btn btn--primary btn-small task__btn">Tamamladım</button>
+            <span class="task__hint">~2 dk</span>
+          </div>
+        </article>
+
+        <!-- 8 -->
+        <article class="card task" data-id="zone-irrigation" data-points="30" data-type="Tek Seferlik">
+          <div class="task__top">
+            <div class="task__status"></div>
+            <span class="task__tag">Tek Seferlik • +30 puan</span>
+          </div>
+          <h3>Parseli Bölgelere Ayırarak Sula</h3>
+          <p>Vanalarla parseli böl, aynı anda sulamayı azalt. Basınç dengelenir, su daha verimli dağılır.</p>
+          <div class="task__bottom">
+            <button class="btn btn--primary btn-small task__btn">Tamamladım</button>
+            <span class="task__hint">~15 dk</span>
+          </div>
+        </article>
+        <!--9-->
+        <article class="card task" data-id="drip-system" data-points="100" data-type="Tek Seferlik">
+          <div class="task__top">
+            <div class="task__status"></div>
+            <span class="task__tag">Tek Seferlik • +100 puan</span>
+          </div>
+          <h3>Damla Sulama Sistemine Geç</h3>
+          <p>Salma/yağmurlama yerine damla sulamaya geç. Su doğrudan kök bölgesine gider.</p>
+          <div class="task__bottom">
+            <button class="btn btn--primary btn-small task__btn">Tamamladım</button>
+            <span class="task__hint">Büyük Etki</span>
+          </div>
+        </article>
+        <!--10-->
+        <article class="card task" data-id="irrigation-timer" data-points="60" data-type="Tek Seferlik">
+          <div class="task__top">
+            <div class="task__status"></div>
+            <span class="task__tag">Tek Seferlik • +60 puan</span>
+          </div>
+          <h3>Sulama Otomasyonu Kur</h3>
+          <p>Zamanlayıcı veya otomatik vana ile sulamayı saatli ve kontrollü hale getir.</p>
+          <div class="task__bottom">
+            <button class="btn btn--primary btn-small task__btn">Tamamladım</button>
+            <span class="task__hint">~2 saat</span>
+          </div>
+        </article>
+        <!--11-->
+        <article class="card task" data-id="soil-based-plan" data-points="50" data-type="Tek Seferlik">
+          <div class="task__top">
+            <div class="task__status"></div>
+            <span class="task__tag">Tek Seferlik • +50 puan</span>
+          </div>
+          <h3>Toprağa Göre Sulama Planı Yap</h3>
+          <p>Toprak tipine göre sulama süresi ve sıklığını yeniden düzenle.</p>
+          <div class="task__bottom">
+            <button class="btn btn--primary btn-small task__btn">Tamamladım</button>
+            <span class="task__hint">~30 dk</span>
+          </div>
+        </article>
+
+        <div class="tasks-actions">
+          <button class="btn btn--ghost" id="toggleTasksBtn" type="button">
+            Daha Fazla
+          </button>
+        </div>
+        
+                
+      </div>
+    </div>
+  </section>
+  
+
+  <!-- About -->
+  <section id="hakkimizda" class="section section--alt">
+    <div class="container two-col">
+
+      <div class="card media">
+        <img src="sudegif.gif" alt="SuDe" class="media__img">
+        <div class="think" id="thinkBubble">
+          <div class="think__dots">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="think__text" id="thinkText">Sulamayı serin saatlere al.</div>
+        </div>
+        
+      </div>
+      
+      
+      
+
+      <div class="about">
+        <h2>Daha Az Su, Daha Çok Verim</h2>
+        <p>
+          Tarlanı seç ve önerileri uygula — SuDe puanını ve tasarrufunu hesaplasın.
+        </p>
+        <ul class="list">
+          <li>Tarla/ürün bazlı öneri</li>
+          <li>Takip ve raporlama</li>
+          <li>Liderlik sıralaması</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="projeler" class="section">
+    <div class="container">
+      <div class="cta">
+        <div>
+          <h3>Sıralamada Yükselmek İster misin?</h3>
+          <p>Tasarruf görevlerini bitir, rozetleri topla, ilk 10’a gir.</p>
+        </div>
+        <a class="btn btn--white" href="#cozumler">Görevler!</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="iletisim" class="section">
+    <div class="container contact">
+      <div>
+        <h2>İletişim</h2>
+        <p>Sorunu yaz, 24 saat içinde dönüş.</p>
+
+        <div class="card formcard">
+          <form id="contactForm">
+            <div class="row2">
+              <input name="ad" placeholder="Ad" required />
+              <input name="soyad" placeholder="Soyad" required />
+            </div>
+            <input name="email" type="email" placeholder="E-posta" required />
+            <textarea name="mesaj" rows="4" placeholder="Mesaj" required></textarea>
+            <button class="btn btn--primary" type="submit">Gönder</button>
+            <div class="formnote" id="formNote"></div>
+          </form>
+        </div>
+      </div>
+
+      <aside class="card side">
+        <h3>Hızlı Bilgiler</h3>
+        <div class="side__grid">
+          <div class="side__item">📍 İstanbul / TR</div>
+          <div class="side__item">✉️ info@yourbrand.com</div>
+          <div class="side__item">☎️ +90 5xx xxx xx xx</div>
+        </div>
+        <div class="mapph"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <div class="brand brand--footer">
+          <a class="brand" href="#">
+            <img src="SuDe.png" alt="SuDe" class="brand__img" />
+            <span class="brand__text">SuDe</span>
+          </a>
+        </div>
+        <p class="muted">Su ve Enerjide Akıllı Yönetim</p>
+      </div>
+
+      <div>
+        <div class="footer__title">Şirket</div>
+        <a href="#" class="footer__link">Hakkımızda</a>
+        <a href="#" class="footer__link">Kariyer</a>
+        <a href="#" class="footer__link">KVKK</a>
+      </div>
+
+      <div>
+        <div class="footer__title">Çözümler</div>
+        <a href="#" class="footer__link">Sulama</a>
+        <a href="#" class="footer__link">Tarla İzleme</a>
+        <a href="#" class="footer__link">API</a>
+      </div>
+
+      <div>
+        <div class="footer__title">Geridönüş</div>
+        <div class="newsletter">
+          <input id="newsletterEmail" type="email" placeholder="E-posta" />
+          <button class="btn btn--primary" id="newsletterBtn" type="button">Kaydol</button>
+        </div>
+        <div class="muted" id="newsletterNote"></div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      © <span id="year"></span> SuDe. Tüm hakları saklıdır.
+    </div>
+  </footer>
+
+  <!-- Newsletter Popup -->
+  <div class="modal" id="modal">
+    <div class="modal__backdrop" id="modalBackdrop"></div>
+    <div class="modal__panel">
+      <button class="modal__close" id="modalClose" aria-label="Kapat">✕</button>
+      <h3>Haftalık bülten</h3>
+      <p class="muted">Yeni özellikler, demo videoları ve saha hikayeleri.</p>
+      <div class="newsletter">
+        <input id="modalEmail" type="email" placeholder="E-posta" />
+        <button class="btn btn--primary" id="modalJoin" type="button">Kaydol</button>
+      </div>
+      <div class="muted" id="modalNote"></div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+
+</body>
+</html>

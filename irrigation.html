@@ -1,0 +1,226 @@
+<!--Developed by Jalal Gahramanov-->
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SuDe</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="SuDe.png" type="image/png" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+</head>
+
+<body>
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <span>Su ve Enerjide Akıllı Yönetim</span>
+      <div class="topbar__lang">
+        <a href="#">TR</a><span class="sep">|</span><a href="#">EN</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a class="brand" href="#">
+        <img src="SuDe.png" alt="SuDe" class="brand__img" />
+        <span class="brand__text">SuDe</span>
+      </a>
+      
+
+      <nav class="nav" id="nav">
+        <a href="#cozumler">Çözümler</a>
+        <a href="#hakkimizda">Hakkımızda</a>
+        <a href="#projeler">Projeler</a>
+        <a href="leaderboard.html">Liderlik Tablosu</a>
+      </nav>
+
+      <div class="header__actions">
+        <a class="btn btn--primary" href="#iletisim">İletişim</a>
+        <button class="hamburger" id="hamburger" aria-label="Menü">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div class="mobile" id="mobileMenu">
+      <a href="#cozumler" class="mobile__link">Çözümler</a>
+      <a href="#hakkimizda" class="mobile__link">Hakkımızda</a>
+      <a href="#projeler" class="mobile__link">Projeler</a>
+      <a href="leaderboard.html" class="mobile__link">Liderlik Tablosu</a>
+      <a href="#iletisim" class="btn btn--primary mobile__cta">İletişim</a>
+    </div>
+  </header>
+
+  <!-- Weather (Konuma göre günlük durum) -->
+    <section class="weather" id="hava">
+        <div class="container">
+        <h2>Bugünkü Hava Durumu</h2>
+        <p class="muted">Konumu yaz, bugün için sıcaklık, nem, rüzgar, güneş ve yağışı görelim.</p>
+    
+        <div class="weather__box">
+            <div class="weather__row">
+            <input id="locInput" class="weather__input" placeholder="Konum yaz (örn. Konya, Selçuklu)" />
+            <button id="locBtn" class="btn btn--primary" type="button">Getir</button>
+            </div>
+    
+            <div id="weatherStatus" class="muted" style="margin-top:10px;"></div>
+    
+            <div class="weather__grid">
+            <div class="weather__item">🌡️ Sıcaklık <b id="wTemp">—</b></div>
+            <div class="weather__item">💧 Nem <b id="wHum">—</b></div>
+            <div class="weather__item">🌬️ Rüzgar <b id="wWind">—</b></div>
+            <div class="weather__item">☀️ Güneş Işığı <b id="wSun">—</b></div>
+            <div class="weather__item">🌧️ Yağış <b id="wRain">—</b></div>
+            </div>
+            <hr class="weather__hr">
+
+            <h3 class="weather__h3">Tarla Bilgileri (Manuel)</h3>
+            <p class="muted">Bitkini ve sulama detaylarını gir, SuDe sana daha doğru öneri versin.</p>
+
+            <div class="farmform">
+            <div class="farmform__field">
+                <label for="cropType">🌱 Bitki tipi</label>
+                <select id="cropType" class="farmform__input">
+                <option value="">Seçiniz</option>
+                <option>Buğday</option>
+                <option>Mısır</option>
+                <option>Pamuk</option>
+                <option>Ayçiçeği</option>
+                <option>Domates</option>
+                <option>Patates</option>
+                <option>Diğer</option>
+                </select>
+            </div>
+
+            <div class="farmform__field">
+                <label for="plantingDate">📅 Ekim tarihi</label>
+                <input id="plantingDate" type="date" class="farmform__input">
+            </div>
+
+            <div class="farmform__field">
+                <label for="irrigationMethod">💧 Sulama yöntemi</label>
+                <select id="irrigationMethod" class="farmform__input">
+                <option value="">Seçiniz</option>
+                <option>Damla</option>
+                <option>Yağmurlama</option>
+                <option>Salma</option>
+                <option>Center Pivot</option>
+                <option>Diğer</option>
+                </select>
+            </div>
+
+            <div class="farmform__field">
+                <label for="heterogeneity">🧩 Arazi heterojenliği</label>
+                <select id="heterogeneity" class="farmform__input">
+                <option value="">Seçiniz</option>
+                <option>Düşük (toprak/egim benzer)</option>
+                <option>Orta (kısmi farklılık)</option>
+                <option>Yüksek (toprak/egim çok farklı)</option>
+                </select>
+            </div>
+
+            <div class="weather__hr"></div>
+
+            <h3 class="weather__h3">Sulama Hesabı (ET0 / ETc / Risk)</h3>
+
+            <div class="weather__grid" style="grid-template-columns: repeat(3, minmax(0,1fr));">
+            <div class="weather__item">ET0 <b id="rET0">—</b></div>
+            <div class="weather__item">Kc <b id="rKc">—</b></div>
+            <div class="weather__item">ETc <b id="rETc">—</b></div>
+
+            <div class="weather__item">Bugün Yağış <b id="rRainEff">—</b></div>
+            <div class="weather__item">Bugün Sulama <b id="rIrr">—</b></div>
+            <div class="weather__item">Toprak Eksilme <b id="rDepl">—</b></div>
+            </div>
+
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <div id="riskBadge" style="padding:10px 14px; border-radius:999px; border:1px solid #e2e8f0; font-weight:900;">
+                Risk: —
+            </div>
+            <div style="font-weight:900;">Önerilen Sulama: <span id="rRec">—</span></div>
+            </div>
+
+            <div class="muted" id="rNote" style="margin-top:8px;"></div>
+
+
+            <div class="farmform__actions">
+                <button class="btn btn--primary" id="saveFarmBtn" type="button">Kaydet</button>
+                <button class="btn btn--ghost" id="clearFarmBtn" type="button">Temizle</button>
+                <span class="muted" id="farmNote"></span>
+            </div>
+            </div>
+
+        </div>
+        </div>
+    </section>
+  
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <div class="brand brand--footer">
+          <a class="brand" href="#">
+            <img src="SuDe.png" alt="SuDe" class="brand__img" />
+            <span class="brand__text">SuDe</span>
+          </a>
+        </div>
+        <p class="muted">Su ve Enerjide Akıllı Yönetim</p>
+      </div>
+
+      <div>
+        <div class="footer__title">Şirket</div>
+        <a href="#" class="footer__link">Hakkımızda</a>
+        <a href="#" class="footer__link">Kariyer</a>
+        <a href="#" class="footer__link">KVKK</a>
+      </div>
+
+      <div>
+        <div class="footer__title">Çözümler</div>
+        <a href="#" class="footer__link">Sulama</a>
+        <a href="#" class="footer__link">Tarla İzleme</a>
+        <a href="#" class="footer__link">API</a>
+      </div>
+
+      <div>
+        <div class="footer__title">Geridönüş</div>
+        <div class="newsletter">
+          <input id="newsletterEmail" type="email" placeholder="E-posta" />
+          <button class="btn btn--primary" id="newsletterBtn" type="button">Kaydol</button>
+        </div>
+        <div class="muted" id="newsletterNote"></div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      © <span id="year"></span> SuDe. Tüm hakları saklıdır.
+    </div>
+  </footer>
+
+  <!-- Newsletter Popup -->
+  <div class="modal" id="modal">
+    <div class="modal__backdrop" id="modalBackdrop"></div>
+    <div class="modal__panel">
+      <button class="modal__close" id="modalClose" aria-label="Kapat">✕</button>
+      <h3>Haftalık bülten</h3>
+      <p class="muted">Yeni özellikler, demo videoları ve saha hikayeleri.</p>
+      <div class="newsletter">
+        <input id="modalEmail" type="email" placeholder="E-posta" />
+        <button class="btn btn--primary" id="modalJoin" type="button">Kaydol</button>
+      </div>
+      <div class="muted" id="modalNote"></div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+  <script src="weather.js"></script>
+  <script src="irrigation.js"></script>
+
+</body>
+</html>
